@@ -1,0 +1,428 @@
+{
+  "experiment": "cutcheck-v1",
+  "budget": 2,
+  "selection_budget": 2,
+  "challenge_seed": 20261215,
+  "frozen": true,
+  "dev_total": 16,
+  "val_total": 11,
+  "cases": [
+    "H01-0",
+    "H01-1",
+    "H01-2",
+    "H01-3",
+    "H01-4",
+    "H01-5",
+    "H02-0",
+    "H02-1",
+    "H02-3",
+    "H03-0",
+    "H03-2",
+    "H03-3",
+    "H04-0",
+    "H04-1",
+    "H04-2",
+    "H04-3",
+    "H04-4",
+    "H04-5",
+    "H05-0",
+    "H05-3",
+    "H06-0",
+    "H06-1",
+    "H06-3"
+  ],
+  "history": [
+    {
+      "round": 1,
+      "before": {
+        "respect_brief": false,
+        "min_db": -35,
+        "check_captions": false
+      },
+      "baseline": [
+        0,
+        -3,
+        -22
+      ],
+      "dev_failures": [
+        "D01-3",
+        "D02-0",
+        "D02-2",
+        "D02-3",
+        "D03-0",
+        "D03-1",
+        "D03-3",
+        "D04-0",
+        "D04-1",
+        "D04-2",
+        "D04-3",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "respect_brief",
+          "validation": [
+            4,
+            -1,
+            -12
+          ],
+          "regressions": []
+        },
+        {
+          "change": "check_captions",
+          "validation": [
+            0,
+            -3,
+            -22
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-60",
+          "validation": [
+            4,
+            -2,
+            -16
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-110",
+          "validation": [
+            4,
+            -1,
+            -9
+          ],
+          "regressions": [
+            "D01-1",
+            "D01-4"
+          ]
+        }
+      ],
+      "selected": "respect_brief",
+      "after": {
+        "respect_brief": true,
+        "min_db": -35,
+        "check_captions": false
+      }
+    },
+    {
+      "round": 2,
+      "before": {
+        "respect_brief": true,
+        "min_db": -35,
+        "check_captions": false
+      },
+      "baseline": [
+        4,
+        -1,
+        -12
+      ],
+      "dev_failures": [
+        "D01-3",
+        "D02-3",
+        "D03-3",
+        "D04-0",
+        "D04-1",
+        "D04-2",
+        "D04-3",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "check_captions",
+          "validation": [
+            6,
+            -1,
+            -14
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-60",
+          "validation": [
+            8,
+            0,
+            -6
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-110",
+          "validation": [
+            5,
+            0,
+            -3
+          ],
+          "regressions": [
+            "D01-1",
+            "D01-4",
+            "D03-1"
+          ]
+        }
+      ],
+      "selected": "min_db=-60",
+      "after": {
+        "respect_brief": true,
+        "min_db": -60,
+        "check_captions": false
+      }
+    },
+    {
+      "round": 3,
+      "before": {
+        "respect_brief": true,
+        "min_db": -60,
+        "check_captions": false
+      },
+      "baseline": [
+        8,
+        0,
+        -6
+      ],
+      "dev_failures": [
+        "D01-3",
+        "D02-3",
+        "D03-3",
+        "D04-3"
+      ],
+      "candidates": [
+        {
+          "change": "check_captions",
+          "validation": [
+            11,
+            0,
+            -9
+          ],
+          "regressions": []
+        }
+      ],
+      "selected": "check_captions",
+      "after": {
+        "respect_brief": true,
+        "min_db": -60,
+        "check_captions": true
+      }
+    }
+  ],
+  "greedy_history": [
+    {
+      "round": 1,
+      "before": {
+        "respect_brief": false,
+        "min_db": -35,
+        "check_captions": false
+      },
+      "baseline": [
+        0,
+        -3,
+        -22
+      ],
+      "dev_failures": [
+        "D01-3",
+        "D02-0",
+        "D02-2",
+        "D02-3",
+        "D03-0",
+        "D03-1",
+        "D03-3",
+        "D04-0",
+        "D04-1",
+        "D04-2",
+        "D04-3",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "respect_brief",
+          "validation": [
+            4,
+            -1,
+            -12
+          ],
+          "regressions": []
+        },
+        {
+          "change": "check_captions",
+          "validation": [
+            0,
+            -3,
+            -22
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-60",
+          "validation": [
+            4,
+            -2,
+            -16
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-110",
+          "validation": [
+            4,
+            -1,
+            -9
+          ],
+          "regressions": [
+            "D01-1",
+            "D01-4"
+          ]
+        }
+      ],
+      "selected": "min_db=-110",
+      "after": {
+        "respect_brief": false,
+        "min_db": -110,
+        "check_captions": false
+      }
+    },
+    {
+      "round": 2,
+      "before": {
+        "respect_brief": false,
+        "min_db": -110,
+        "check_captions": false
+      },
+      "baseline": [
+        4,
+        -1,
+        -9
+      ],
+      "dev_failures": [
+        "D01-1",
+        "D01-3",
+        "D01-4",
+        "D02-3",
+        "D03-0",
+        "D03-1",
+        "D03-3",
+        "D04-1",
+        "D04-3",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "respect_brief",
+          "validation": [
+            5,
+            0,
+            -3
+          ],
+          "regressions": []
+        },
+        {
+          "change": "check_captions",
+          "validation": [
+            6,
+            -1,
+            -11
+          ],
+          "regressions": []
+        }
+      ],
+      "selected": "check_captions",
+      "after": {
+        "respect_brief": false,
+        "min_db": -110,
+        "check_captions": true
+      }
+    },
+    {
+      "round": 3,
+      "before": {
+        "respect_brief": false,
+        "min_db": -110,
+        "check_captions": true
+      },
+      "baseline": [
+        6,
+        -1,
+        -11
+      ],
+      "dev_failures": [
+        "D01-1",
+        "D01-4",
+        "D03-0",
+        "D03-1",
+        "D03-3",
+        "D04-1",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "respect_brief",
+          "validation": [
+            8,
+            0,
+            -6
+          ],
+          "regressions": []
+        }
+      ],
+      "selected": "respect_brief",
+      "after": {
+        "respect_brief": true,
+        "min_db": -110,
+        "check_captions": true
+      }
+    }
+  ],
+  "skill": "只检查任务要求的声音和运动。音频低于 -60 dBFS 或无音轨时恢复音频，帧差低于 0.5 时恢复画面。字幕不能晚于视频结束超过 0.02 秒。修复后重新检查。",
+  "scores": [
+    {
+      "split": "test",
+      "policy": "blind",
+      "total": 23,
+      "passed": 6,
+      "clean": 6,
+      "false_edits": 0,
+      "faulty": 17,
+      "fixed": 0,
+      "edits": 0,
+      "failures_api": 0
+    },
+    {
+      "split": "test",
+      "policy": "naive",
+      "total": 23,
+      "passed": 0,
+      "clean": 6,
+      "false_edits": 6,
+      "faulty": 17,
+      "fixed": 0,
+      "edits": 46,
+      "failures_api": 0
+    },
+    {
+      "split": "test",
+      "policy": "greedy",
+      "total": 23,
+      "passed": 15,
+      "clean": 6,
+      "false_edits": 0,
+      "faulty": 17,
+      "fixed": 9,
+      "edits": 15,
+      "failures_api": 0
+    },
+    {
+      "split": "test",
+      "policy": "tuned",
+      "total": 23,
+      "passed": 18,
+      "clean": 6,
+      "false_edits": 1,
+      "faulty": 17,
+      "fixed": 13,
+      "edits": 25,
+      "failures_api": 0
+    }
+  ],
+  "python": "3.14.2",
+  "ffmpeg": "7.1-essentials_build-www.gyan.dev",
+  "model": null
+}

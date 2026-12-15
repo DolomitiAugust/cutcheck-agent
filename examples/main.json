@@ -1,0 +1,425 @@
+{
+  "experiment": "cutcheck-v1",
+  "budget": 2,
+  "selection_budget": 2,
+  "challenge_seed": null,
+  "frozen": false,
+  "dev_total": 16,
+  "val_total": 11,
+  "cases": [
+    "T01-0",
+    "T01-1",
+    "T01-2",
+    "T01-3",
+    "T01-4",
+    "T01-5",
+    "T02-0",
+    "T02-2",
+    "T02-3",
+    "T03-0",
+    "T03-1",
+    "T03-3",
+    "T04-0",
+    "T04-1",
+    "T04-2",
+    "T04-3",
+    "T04-4",
+    "T04-5",
+    "T05-0",
+    "T05-3"
+  ],
+  "history": [
+    {
+      "round": 1,
+      "before": {
+        "respect_brief": false,
+        "min_db": -35,
+        "check_captions": false
+      },
+      "baseline": [
+        0,
+        -3,
+        -22
+      ],
+      "dev_failures": [
+        "D01-3",
+        "D02-0",
+        "D02-2",
+        "D02-3",
+        "D03-0",
+        "D03-1",
+        "D03-3",
+        "D04-0",
+        "D04-1",
+        "D04-2",
+        "D04-3",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "respect_brief",
+          "validation": [
+            4,
+            -1,
+            -12
+          ],
+          "regressions": []
+        },
+        {
+          "change": "check_captions",
+          "validation": [
+            0,
+            -3,
+            -22
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-60",
+          "validation": [
+            4,
+            -2,
+            -16
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-110",
+          "validation": [
+            4,
+            -1,
+            -9
+          ],
+          "regressions": [
+            "D01-1",
+            "D01-4"
+          ]
+        }
+      ],
+      "selected": "respect_brief",
+      "after": {
+        "respect_brief": true,
+        "min_db": -35,
+        "check_captions": false
+      }
+    },
+    {
+      "round": 2,
+      "before": {
+        "respect_brief": true,
+        "min_db": -35,
+        "check_captions": false
+      },
+      "baseline": [
+        4,
+        -1,
+        -12
+      ],
+      "dev_failures": [
+        "D01-3",
+        "D02-3",
+        "D03-3",
+        "D04-0",
+        "D04-1",
+        "D04-2",
+        "D04-3",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "check_captions",
+          "validation": [
+            6,
+            -1,
+            -14
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-60",
+          "validation": [
+            8,
+            0,
+            -6
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-110",
+          "validation": [
+            5,
+            0,
+            -3
+          ],
+          "regressions": [
+            "D01-1",
+            "D01-4",
+            "D03-1"
+          ]
+        }
+      ],
+      "selected": "min_db=-60",
+      "after": {
+        "respect_brief": true,
+        "min_db": -60,
+        "check_captions": false
+      }
+    },
+    {
+      "round": 3,
+      "before": {
+        "respect_brief": true,
+        "min_db": -60,
+        "check_captions": false
+      },
+      "baseline": [
+        8,
+        0,
+        -6
+      ],
+      "dev_failures": [
+        "D01-3",
+        "D02-3",
+        "D03-3",
+        "D04-3"
+      ],
+      "candidates": [
+        {
+          "change": "check_captions",
+          "validation": [
+            11,
+            0,
+            -9
+          ],
+          "regressions": []
+        }
+      ],
+      "selected": "check_captions",
+      "after": {
+        "respect_brief": true,
+        "min_db": -60,
+        "check_captions": true
+      }
+    }
+  ],
+  "greedy_history": [
+    {
+      "round": 1,
+      "before": {
+        "respect_brief": false,
+        "min_db": -35,
+        "check_captions": false
+      },
+      "baseline": [
+        0,
+        -3,
+        -22
+      ],
+      "dev_failures": [
+        "D01-3",
+        "D02-0",
+        "D02-2",
+        "D02-3",
+        "D03-0",
+        "D03-1",
+        "D03-3",
+        "D04-0",
+        "D04-1",
+        "D04-2",
+        "D04-3",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "respect_brief",
+          "validation": [
+            4,
+            -1,
+            -12
+          ],
+          "regressions": []
+        },
+        {
+          "change": "check_captions",
+          "validation": [
+            0,
+            -3,
+            -22
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-60",
+          "validation": [
+            4,
+            -2,
+            -16
+          ],
+          "regressions": []
+        },
+        {
+          "change": "min_db=-110",
+          "validation": [
+            4,
+            -1,
+            -9
+          ],
+          "regressions": [
+            "D01-1",
+            "D01-4"
+          ]
+        }
+      ],
+      "selected": "min_db=-110",
+      "after": {
+        "respect_brief": false,
+        "min_db": -110,
+        "check_captions": false
+      }
+    },
+    {
+      "round": 2,
+      "before": {
+        "respect_brief": false,
+        "min_db": -110,
+        "check_captions": false
+      },
+      "baseline": [
+        4,
+        -1,
+        -9
+      ],
+      "dev_failures": [
+        "D01-1",
+        "D01-3",
+        "D01-4",
+        "D02-3",
+        "D03-0",
+        "D03-1",
+        "D03-3",
+        "D04-1",
+        "D04-3",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "respect_brief",
+          "validation": [
+            5,
+            0,
+            -3
+          ],
+          "regressions": []
+        },
+        {
+          "change": "check_captions",
+          "validation": [
+            6,
+            -1,
+            -11
+          ],
+          "regressions": []
+        }
+      ],
+      "selected": "check_captions",
+      "after": {
+        "respect_brief": false,
+        "min_db": -110,
+        "check_captions": true
+      }
+    },
+    {
+      "round": 3,
+      "before": {
+        "respect_brief": false,
+        "min_db": -110,
+        "check_captions": true
+      },
+      "baseline": [
+        6,
+        -1,
+        -11
+      ],
+      "dev_failures": [
+        "D01-1",
+        "D01-4",
+        "D03-0",
+        "D03-1",
+        "D03-3",
+        "D04-1",
+        "D04-4"
+      ],
+      "candidates": [
+        {
+          "change": "respect_brief",
+          "validation": [
+            8,
+            0,
+            -6
+          ],
+          "regressions": []
+        }
+      ],
+      "selected": "respect_brief",
+      "after": {
+        "respect_brief": true,
+        "min_db": -110,
+        "check_captions": true
+      }
+    }
+  ],
+  "skill": "只检查任务要求的声音和运动。音频低于 -60 dBFS 或无音轨时恢复音频，帧差低于 0.5 时恢复画面。字幕不能晚于视频结束超过 0.02 秒。修复后重新检查。",
+  "scores": [
+    {
+      "split": "test",
+      "policy": "blind",
+      "total": 20,
+      "passed": 5,
+      "clean": 5,
+      "false_edits": 0,
+      "faulty": 15,
+      "fixed": 0,
+      "edits": 0,
+      "failures_api": 0
+    },
+    {
+      "split": "test",
+      "policy": "naive",
+      "total": 20,
+      "passed": 4,
+      "clean": 5,
+      "false_edits": 4,
+      "faulty": 15,
+      "fixed": 3,
+      "edits": 34,
+      "failures_api": 0
+    },
+    {
+      "split": "test",
+      "policy": "greedy",
+      "total": 20,
+      "passed": 13,
+      "clean": 5,
+      "false_edits": 0,
+      "faulty": 15,
+      "fixed": 8,
+      "edits": 14,
+      "failures_api": 0
+    },
+    {
+      "split": "test",
+      "policy": "tuned",
+      "total": 20,
+      "passed": 18,
+      "clean": 5,
+      "false_edits": 0,
+      "faulty": 15,
+      "fixed": 13,
+      "edits": 19,
+      "failures_api": 0
+    }
+  ],
+  "python": "3.14.2",
+  "ffmpeg": "7.1-essentials_build-www.gyan.dev",
+  "model": null
+}

@@ -1,0 +1,27 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m cutcheck --out runs/ci --portable
+      - name: Compare the paired scores with the checked-in run
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          def read(p):
+              return json.loads(Path(p).read_text(encoding="utf8"))
+          actual, expected = read("runs/ci/summary.json"), read("examples/main.json")
+          assert actual["scores"] == expected["scores"], actual["scores"]
+          assert actual["history"] == expected["history"]
+          PY
