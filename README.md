@@ -9,6 +9,18 @@
 
 **实验范围**　CPU 可复现的合成短片实验。FFmpeg 实际生成并修复 MP4 与外置 SRT。默认决策器是可解释规则，改进器从有限的候选规则中搜索。已实现可选视觉模型接口，当前表格没有大模型实测结果，也没有训练模型权重。
 
+## 第四阶段 · 用 Qwen 判断两帧画面是否被冻结
+
+[魔搭分步指南](docs/modelscope.md) · [单次调用实现](cutcheck/modelscope.py) · [云端 GPU 笔记本](notebooks/modelscope_gpu.ipynb)
+
+试用前先核对[可用魔粒](https://www.modelscope.cn/magicube/usage)和[模型页](https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B)的扣减规则。在已安装依赖的项目目录内运行：
+
+```bash
+python -m cutcheck.modelscope --gui
+```
+
+确认后仅发 1 次请求给魔搭托管的 Qwen3.5-35B-A3B。模型收到两张合成帧、任务要求与部分观测，画面变化数值被隐藏。程序在本地执行动作、验收并生成 `probe.html`，不上传令牌或模型返回到 GitHub。命令行和 GPU 推理两条替代路径见指南。需要多轮评测时可另行启用配对模式并明确请求上限。
+
 ## 看一个案例
 
 在回放中搜索 **T01-4**，切换到 `tuned`。任务要求有声、动态、2.2 秒，原文件有音轨却无声，画面也被冻结。
