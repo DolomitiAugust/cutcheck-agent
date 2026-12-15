@@ -161,6 +161,14 @@ def write_report(folder: Path, rows: list[dict], summary: dict, portable=False) 
         context.append(f"低音量压力测试 · 种子 {int(summary['challenge_seed'])}")
     if summary.get("frozen"):
         context.append("沿用已选规则")
+    if summary.get("model"):
+        context.append("模型 " + escape(summary["model"]))
+        context.append("对模型隐藏画面变化数值" if summary.get("hide_motion") else "模型可见数值")
+        context.append(f"模型决策 {summary['decisions_attempted']} / {summary['decision_limit']}")
+        if summary.get("tokens_reported") is not None:
+            context.append(f"已报告 {summary['tokens_reported']} tokens（{summary['decisions_with_token_counts']} 次有记录）")
+        if not summary.get("complete"):
+            context.append("模型异常后提前停止，本次对照不完整")
     body = (_HTML.replace("@@CONTEXT@@", "　/　".join(context))
             .replace("@@ROUNDS@@", _rounds(summary), 1)
             .replace("@@SCORES@@", _scores(summary["scores"]), 1)

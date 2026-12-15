@@ -1,14 +1,17 @@
 """Run a closed observe -> choose -> edit -> inspect loop with a hard budget."""
+import time
+
 from . import media, vision
 from .environment import TOOLS
 
 
-def episode(lab, task, policy, rules=None, budget=2):
+def episode(lab, task, policy, rules=None, budget=2, *, choose_fn=None):
     path = lab.start(task)
     history, edits, error, accepted = [], 0, None, False
     while True:
         obs = lab.observe(path)
         usage = {}
+        called_at = None
         try:
             if policy == "blind":
                 action, reason = "accept", "导出成功即提交"
@@ -16,8 +19,10 @@ def episode(lab, task, policy, rules=None, budget=2):
                 action, reason = rules.choose(task.brief, obs.copy())
             elif policy in ("vision", "vision_skill"):
                 hint = rules.to_text() if policy == "vision_skill" else ""
-                action, reason, usage = vision.choose(
-                    task.brief, obs.copy(), media.frames(path), history, hint
+                images = media.frames(path)
+                called_at = time.monotonic()
+                action, reason, usage = (choose_fn or vision.choose)(
+                    task.brief, obs.copy(), images, history, hint
                 )
             else:
                 raise ValueError("Unknown policy")
@@ -27,6 +32,8 @@ def episode(lab, task, policy, rules=None, budget=2):
         step = dict(observation=obs, action=action, reason=reason,
                     media=(path / "clip.mp4").relative_to(lab.folder).as_posix(),
                     usage=usage)
+        if called_at is not None:
+            step["decision_seconds"] = round(time.monotonic() - called_at, 3)
         if action in TOOLS and edits >= budget:
             step.update(action="stop", proposed=action,
                         reason="已用完修复预算，未执行 " + action)
